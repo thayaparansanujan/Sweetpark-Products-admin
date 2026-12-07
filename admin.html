@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="description" content="SWEETPARK private store administration.">
+  <meta name="referrer" content="no-referrer">
+  <title>SWEETPARK | Admin Dashboard</title>
+  <style>
+
+
+:root{--bg:#0b0a08;--bg2:#12100d;--panel:#191611;--panel2:#211c15;--gold:#c4a46a;--gold2:#e3c992;--cream:#f4efe5;--muted:#a59c8d;--line:rgba(196,164,106,.25);--red:#d58b7e;--green:#93b18a;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--shadow:0 25px 80px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}[hidden]{display:none!important}
+.topline{height:29px;display:flex;align-items:center;justify-content:center;gap:12px;background:#050504;color:var(--gold2);font-size:8px;letter-spacing:.23em;text-align:center}
+.topline span{color:var(--gold)}
+.site-header{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(26px,calc((100vw - 1200px)/2));background:rgba(11,10,8,.94);backdrop-filter:blur(15px);border-bottom:1px solid rgba(196,164,106,.16)}
+.brand{display:flex;flex-direction:column;line-height:1}.brand-main{font:500 25px var(--serif);letter-spacing:.19em;color:var(--cream)}.brand-sub{margin-top:8px;color:var(--gold);font-size:7px;letter-spacing:.28em;text-transform:uppercase}
+.desktop-nav{display:flex;gap:33px}.desktop-nav a{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d3cbbc;transition:color .2s}.desktop-nav a:hover{color:var(--gold2)}
+.header-actions{display:flex;align-items:center;gap:15px}.bag-button{position:relative;display:flex;align-items:center;gap:8px;padding:10px 0;background:none;border:0;color:var(--cream);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.bag-button svg{width:18px;stroke:var(--gold2);fill:none;stroke-width:1.4}.bag-button b{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:50%;background:var(--gold);color:#17130c;font-size:9px}
+.mobile-menu-button{display:none;background:none;border:0;padding:8px}.mobile-menu-button span{display:block;width:22px;height:1px;background:var(--gold2);margin:6px}
+.mobile-nav{display:none}
+.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#080705;transition:opacity .8s ease,visibility .8s ease}.intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-content{text-align:center;animation:introRise 1.2s both}.intro-kicker{display:block;color:var(--gold);font-size:8px;letter-spacing:.38em;text-transform:uppercase;opacity:0;animation:fadeUp .8s .2s forwards}.intro-name{margin:20px 0 14px;font:500 clamp(42px,9vw,86px)/1 var(--serif);letter-spacing:.19em;color:var(--cream);opacity:0;animation:fadeUp 1s .45s forwards}.intro-name span{color:var(--gold2)}.intro-rule{height:1px;width:min(250px,55vw);margin:0 auto;background:rgba(196,164,106,.22);overflow:hidden}.intro-rule i{display:block;height:100%;width:0;background:var(--gold2);animation:ruleGrow 1.1s 1s forwards}.intro-content p{margin:15px 0 0;color:#938978;font-size:7px;letter-spacing:.3em;opacity:0;animation:fadeUp .7s 1.25s forwards}.intro-skip{position:absolute;right:25px;bottom:25px;border:1px solid rgba(196,164,106,.35);background:transparent;color:#cbb991;padding:9px 14px;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.hero{position:relative;min-height:min(760px,calc(100svh - 105px));display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#100e0b url("https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat}.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,4,.94),rgba(5,5,4,.72) 43%,rgba(5,5,4,.12)),linear-gradient(0deg,rgba(5,5,4,.65),transparent 45%)}.hero-content{width:min(1160px,calc(100% - 50px));margin:0 auto;padding:100px 0 125px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:8px;letter-spacing:.3em;text-transform:uppercase}.eyebrow:before{content:"";width:36px;height:1px;background:var(--gold)}.eyebrow.centered{justify-content:center}.eyebrow.centered:after{content:"";width:36px;height:1px;background:var(--gold)}
+.hero h1{margin:25px 0 18px;font:500 clamp(53px,8vw,96px)/1.03 var(--serif);letter-spacing:.01em}.hero h1 em,.story-copy h2 em,.quote-content h2 em{color:var(--gold2);font-weight:400}.hero-description{max-width:430px;color:#c5bcad;font-size:13px;line-height:1.95}.hero-buttons{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:30px}
+.gold-button,.outline-button{min-height:47px;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:0 20px;border:1px solid var(--gold);background:var(--gold);color:#16120b;font-size:8px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;transition:all .25s}.gold-button:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-2px)}.gold-button span,.outline-button span{font-size:15px}.text-button{color:var(--cream);font-size:8px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding:0 0 7px}.hero-bottom-note{position:absolute;bottom:30px;left:max(25px,calc((100vw - 1160px)/2));display:flex;align-items:center;gap:12px;color:#c1b69f;font-size:7px;letter-spacing:.24em}.hero-bottom-note span{width:40px;height:1px;background:var(--gold)}.hero-side-mark{position:absolute;right:23px;top:50%;writing-mode:vertical-rl;color:rgba(227,201,146,.6);font-size:7px;letter-spacing:.25em}
+.section-pad{padding:105px 0}.section-shell{width:min(1160px,calc(100% - 50px));margin:0 auto}.story-section{background:#15120e}.story-layout{display:grid;grid-template-columns:1fr 1fr;gap:78px;align-items:center}.story-photo{position:relative;min-height:510px}.story-photo img{width:100%;height:510px;object-fit:cover;filter:brightness(.8) saturate(.82)}.photo-frame{position:absolute;inset:17px;border:1px solid rgba(227,201,146,.48);pointer-events:none}.story-copy h2{margin:20px 0;font:500 clamp(38px,5vw,59px)/1.12 var(--serif)}.story-copy p{color:#b4aa9a;font-size:12px;line-height:2;margin:0 0 16px}.signature{margin-top:27px;color:#b7a37b;font:italic 15px var(--serif)}.signature span{display:block;color:var(--gold2);font-size:23px}
+.collection-section{background:var(--bg)}.section-title{text-align:center;max-width:650px;margin:0 auto 43px}.section-title h2{font:500 clamp(35px,5vw,56px)/1.1 var(--serif);margin:18px 0 11px}.section-title p{color:var(--muted);font-size:12px;margin:0}.collection-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:17px;margin-bottom:25px;border-bottom:1px solid var(--line)}.category-list{display:flex;gap:7px;flex-wrap:wrap}.category-chip{padding:8px 13px;border:1px solid rgba(196,164,106,.28);background:transparent;color:#c2b8a7;font-size:8px;letter-spacing:.13em;text-transform:uppercase}.category-chip.active,.category-chip:hover{background:var(--gold);border-color:var(--gold);color:#17130c}.search-box{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--gold);padding:6px 0}.search-box svg{width:16px;fill:none;stroke:var(--gold);stroke-width:1.5}.search-box input{width:175px;border:0;outline:0;background:transparent;color:var(--cream);font-size:10px}.search-box input::placeholder{color:#857d70}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}.product-card{background:#15120e;border:1px solid rgba(196,164,106,.16);transition:transform .35s,border-color .35s,box-shadow .35s;overflow:hidden}.product-card:hover{transform:translateY(-7px);border-color:rgba(196,164,106,.55);box-shadow:0 18px 45px rgba(0,0,0,.3)}.product-image-wrap{height:285px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#4b3924,#211a12 62%,#15120e)}.product-image-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.product-card:hover .product-image-wrap img{transform:scale(1.055)}.product-placeholder{height:100%;display:grid;place-items:center;color:var(--gold2);font:italic 34px var(--serif);letter-spacing:.12em}.product-ribbon{position:absolute;left:13px;top:13px;padding:6px 9px;background:rgba(8,7,5,.82);border:1px solid rgba(196,164,106,.45);color:var(--gold2);font-size:7px;letter-spacing:.16em;text-transform:uppercase}.product-card-body{padding:19px}.product-category{color:var(--gold);font-size:7px;letter-spacing:.22em;text-transform:uppercase}.product-card h3{font:500 22px/1.25 var(--serif);margin:8px 0}.product-description{min-height:42px;color:#a89e8e;font-size:10px;line-height:1.8;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.product-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px}.product-price{font:500 19px var(--serif);color:var(--gold2)}.add-button{border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:9px 11px;font-size:7px;letter-spacing:.13em;text-transform:uppercase;transition:all .2s}.add-button:hover{background:var(--gold);color:#17130c}.details-button{margin-top:10px;padding:4px 0;border:0;background:none;color:#c4b9a6;font-size:8px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgba(196,164,106,.5);text-underline-offset:4px}.collection-empty{grid-column:1/-1;text-align:center;padding:65px 20px;border:1px dashed rgba(196,164,106,.3);background:rgba(255,255,255,.012)}.empty-ornament{color:var(--gold);font-size:27px}.collection-empty h3{font:27px var(--serif);margin:10px 0}.collection-empty p{font-size:11px;color:var(--muted);margin:0}
+.quote-banner{min-height:430px;position:relative;display:grid;place-items:center;text-align:center;background:#17120d url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=85") center 46%/cover no-repeat}.quote-overlay{position:absolute;inset:0;background:rgba(5,5,4,.73)}.quote-content{position:relative;padding:75px 20px}.quote-content h2{font:500 clamp(38px,5vw,60px)/1.12 var(--serif);margin:20px 0 27px}.outline-button{background:transparent;color:var(--cream);border-color:rgba(227,201,146,.65)}.outline-button:hover{background:var(--gold);color:#17130c}.promise-strip{display:grid;grid-template-columns:repeat(3,1fr);background:#12100d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.promise-item{text-align:center;padding:34px 15px;border-right:1px solid rgba(196,164,106,.15)}.promise-item:last-child{border:0}.promise-item>span{font:27px var(--serif);color:var(--gold)}.promise-item h3{font:19px var(--serif);margin:6px 0}.promise-item p{font-size:9px;color:var(--muted);margin:0}
+.site-footer{background:#070706;padding:58px 0 20px}.footer-layout{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;padding-bottom:38px}.footer-brand p,.footer-column p{max-width:270px;color:#8e877c;font-size:10px;line-height:1.9}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.footer-column h4{color:var(--gold2);font-size:8px;letter-spacing:.2em;margin:0 0 6px}.footer-column a,.footer-column button,.footer-column span{padding:0;border:0;background:none;color:#a89f90;font-size:10px}.footer-column a:hover,.footer-column button:hover{color:var(--gold2)}.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:17px;border-top:1px solid rgba(196,164,106,.16);color:#716b61;font-size:7px;letter-spacing:.16em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes introRise{from{transform:scale(.97)}to{transform:scale(1)}}@keyframes ruleGrow{to{width:100%}}
+.drawer-backdrop,.modal-backdrop,.admin-modal-backdrop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);opacity:0;visibility:hidden;transition:all .25s}.drawer-backdrop.open,.modal-backdrop.open,.admin-modal-backdrop.open{opacity:1;visibility:visible}.cart-drawer{position:fixed;z-index:80;right:0;top:0;width:min(460px,100%);height:100dvh;display:flex;flex-direction:column;background:#17140f;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:var(--shadow)}.cart-drawer.open{transform:translateX(0)}.drawer-heading{display:flex;align-items:center;justify-content:space-between;padding:23px;border-bottom:1px solid var(--line)}.drawer-heading h2{font:28px var(--serif);margin:6px 0 0}.close-icon{width:36px;height:36px;background:transparent;border:1px solid var(--line);color:var(--cream);font-size:22px}.cart-lines{flex:1;overflow:auto;padding:15px 23px}.cart-line{display:grid;grid-template-columns:74px 1fr auto;gap:13px;padding:14px 0;border-bottom:1px solid rgba(196,164,106,.15)}.cart-line img,.cart-line-placeholder{width:74px;height:82px;object-fit:cover;background:#2b2115}.cart-line-placeholder{display:grid;place-items:center;color:var(--gold);font:italic 19px var(--serif)}.cart-line h4{font:17px var(--serif);margin:1px 0 3px}.cart-line small{font-size:9px;color:var(--muted)}.quantity-control{display:flex;align-items:center;gap:9px;margin-top:8px}.quantity-control button{width:24px;height:24px;border:1px solid var(--line);background:none;color:var(--cream)}.quantity-control span{font-size:10px}.remove-line{border:0;background:none;color:#b19d80;text-decoration:underline;font-size:9px}.cart-summary{padding:20px 23px 25px;border-top:1px solid var(--line);background:#100e0b}.summary-row{display:flex;justify-content:space-between;margin:7px 0;color:#bdb3a2;font-size:11px}.summary-row.total{border-top:1px solid var(--line);padding-top:12px;margin-top:13px;color:var(--cream);font:22px var(--serif)}.summary-note{color:#8f877b;font-size:9px;line-height:1.7}.full-width{width:100%}
+.content-modal{position:absolute;top:50%;left:50%;width:min(720px,calc(100% - 28px));max-height:90dvh;overflow:auto;transform:translate(-50%,-46%);background:#191611;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .25s}.modal-backdrop.open .content-modal{transform:translate(-50%,-50%)}.modal-heading{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.modal-heading h2{font:25px var(--serif);margin:0}.modal-body{padding:22px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.detail-photo{width:100%;aspect-ratio:4/5;object-fit:cover;background:#2b2115}.detail-photo-placeholder{display:grid;place-items:center;color:var(--gold2);font:italic 30px var(--serif)}.detail-copy h2{font:32px var(--serif);margin:8px 0}.detail-copy p{font-size:11px;line-height:1.9;color:#b5ab9b}.detail-copy h4{font-size:8px;letter-spacing:.2em;color:var(--gold2);margin:20px 0 4px;text-transform:uppercase}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-field{display:grid;gap:6px;margin-bottom:14px}.form-field.full{grid-column:1/-1}.form-field label{font-size:8px;letter-spacing:.16em;color:var(--gold2);text-transform:uppercase}.form-field input,.form-field textarea,.form-field select{width:100%;padding:11px 12px;border:1px solid rgba(196,164,106,.3);outline:0;background:#0d0c0a;color:var(--cream);font-size:11px}.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--gold)}.form-field textarea{min-height:85px;resize:vertical}.choice-row{display:flex;gap:10px}.choice-card{flex:1;text-align:left;padding:12px;border:1px solid var(--line);background:#100e0b;color:var(--cream)}.choice-card.active{border-color:var(--gold);background:rgba(196,164,106,.1)}.choice-card strong{display:block;font:17px var(--serif)}.choice-card small{color:var(--muted);font-size:9px}.modal-help{color:#928a7e;font-size:9px;line-height:1.7}.success-panel{text-align:center;padding:20px 10px}.success-icon{width:60px;height:60px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:25px;margin:0 auto 15px}.success-panel h2{font:32px var(--serif);margin:0}.success-panel p{font-size:11px;color:var(--muted);line-height:1.8}.toast{position:fixed;z-index:200;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--gold);color:#17130c;padding:11px 17px;font-size:10px;font-weight:700;box-shadow:var(--shadow);transition:all .25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Admin */
+.admin-page{min-height:100vh;background:radial-gradient(ellipse at 85% 0%,rgba(196,164,106,.08),transparent 35%),var(--bg)}.admin-topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(25px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:rgba(8,7,5,.7)}.admin-topbar .brand-main{font-size:21px}.admin-topbar .brand-sub{font-size:7px}.admin-top-actions{display:flex;align-items:center;gap:18px}.admin-view-link{color:var(--gold2);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.small-outline{padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:9px}.admin-main{width:min(1180px,calc(100% - 42px));margin:0 auto;padding:55px 0 90px}.login-panel{position:relative;max-width:470px;margin:35px auto;padding:40px;background:#15120e;border:1px solid var(--line);text-align:center;box-shadow:var(--shadow);overflow:hidden}.login-decoration{width:60px;height:60px;margin:0 auto 23px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:italic 23px var(--serif)}.login-panel h1{font:36px var(--serif);margin:13px 0 7px}.login-panel>p{font-size:11px;color:var(--muted);line-height:1.8}.admin-form{text-align:left;margin-top:25px}.admin-form .gold-button{width:100%}.form-error{min-height:18px;color:var(--red);font-size:10px}.login-footnote{padding-top:15px;border-top:1px solid var(--line);font-size:9px!important;color:#8e8577!important}
+.admin-welcome{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:35px}.admin-welcome h1{font:500 clamp(30px,4vw,44px)/1.15 var(--serif);margin:12px 0}.admin-welcome h1 em{color:var(--gold2);font-weight:400}.admin-welcome p{color:var(--muted);font-size:11px;margin:0}.admin-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:27px}.admin-tab{padding:12px 17px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a99f8f;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.admin-tab.active{color:var(--gold2);border-bottom-color:var(--gold)}.admin-tab b{margin-left:4px;color:var(--gold2)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}.stat-card{padding:20px;background:#17140f;border:1px solid var(--line)}.stat-card span{color:var(--muted);font-size:8px;letter-spacing:.15em;text-transform:uppercase}.stat-card strong{display:block;margin-top:8px;color:var(--gold2);font:30px var(--serif)}.admin-panel{padding:22px;background:#15120e;border:1px solid rgba(196,164,106,.18);margin-bottom:20px}.admin-panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.admin-panel h2{font:24px var(--serif);margin:0}.admin-panel p{color:var(--muted);font-size:10px}.admin-primary{padding:10px 14px;border:1px solid var(--gold);background:var(--gold);color:#17130c;font-size:8px;letter-spacing:.14em;text-transform:uppercase}.admin-secondary{padding:9px 12px;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:8px;letter-spacing:.1em;text-transform:uppercase}.admin-danger{color:var(--red);border-color:rgba(213,139,126,.4)}.admin-list-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-top:1px solid rgba(196,164,106,.13)}.admin-item-main{display:flex;align-items:center;gap:13px;min-width:0}.admin-thumb{width:54px;height:54px;object-fit:cover;background:#2a2117}.admin-thumb-placeholder{display:grid;place-items:center;color:var(--gold);font:italic 18px var(--serif)}.admin-item-main strong{display:block;font:17px var(--serif);overflow-wrap:anywhere}.admin-item-main small{display:block;color:var(--muted);font-size:9px}.admin-row-actions{display:flex;gap:6px;flex-shrink:0}.status-select{padding:7px 8px;background:#0d0c0a;color:var(--gold2);border:1px solid var(--line);font-size:9px}.admin-empty{padding:30px 15px;text-align:center;border:1px dashed var(--line);color:var(--muted);font-size:11px}.admin-empty strong{display:block;color:var(--cream);font:22px var(--serif);margin-bottom:5px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.settings-card{padding:20px;background:#17140f;border:1px solid var(--line)}.settings-card h3{font:21px var(--serif);margin:0 0 16px}.settings-actions{display:flex;gap:9px;flex-wrap:wrap}.admin-modal-backdrop{z-index:110;display:grid;place-items:center;padding:16px}.admin-modal{width:min(720px,100%);max-height:92dvh;overflow:auto;background:#191611;border:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(15px);transition:transform .25s}.admin-modal-backdrop.open .admin-modal{transform:translateY(0)}.admin-modal .modal-body{padding:22px}.photo-preview{width:100%;max-height:220px;object-fit:contain;background:#0d0c0a;border:1px solid var(--line);margin:8px 0 14px}.check-label{display:flex;align-items:center;gap:9px;color:#d5cbb9;font-size:10px}.admin-notice{padding:13px 15px;border:1px solid rgba(196,164,106,.3);background:rgba(196,164,106,.06);color:#b9ad98;font-size:9px;line-height:1.7;margin:14px 0}.order-meta{color:var(--muted);font-size:9px;line-height:1.8;margin-top:5px}.password-change{max-width:430px}
+@media(max-width:900px){.desktop-nav{gap:17px}.desktop-nav a{font-size:8px}.story-layout{gap:40px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-layout{grid-template-columns:1.3fr 1fr 1fr}.footer-column:last-child{grid-column:2/-1}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.topline{font-size:6px;letter-spacing:.13em}.site-header{height:66px;padding:0 17px}.brand-main{font-size:21px}.brand-sub{font-size:6px}.desktop-nav{display:none}.mobile-menu-button{display:block}.mobile-nav{position:fixed;z-index:19;top:95px;left:0;right:0;display:grid;gap:15px;padding:20px 23px;background:#100e0b;border-bottom:1px solid var(--line);transform:translateY(-10px);opacity:0;visibility:hidden;transition:all .2s}.mobile-nav.open{transform:translateY(0);opacity:1;visibility:visible}.mobile-nav a,.mobile-nav button{padding:4px 0;border:0;background:none;color:var(--cream);text-align:left;font-size:9px;letter-spacing:.17em;text-transform:uppercase}.mobile-nav button{color:var(--gold2)}.hero{min-height:650px;background-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(5,5,4,.92),rgba(5,5,4,.55)),linear-gradient(0deg,rgba(5,5,4,.7),transparent)}.hero-content{width:calc(100% - 38px);padding:85px 0 105px}.hero h1{font-size:clamp(49px,14vw,73px)}.hero-description{max-width:340px;font-size:11px}.hero-buttons{gap:17px}.gold-button{min-height:44px;padding:0 14px;font-size:7px}.hero-side-mark{display:none}.hero-bottom-note{left:20px}.section-pad{padding:75px 0}.section-shell{width:calc(100% - 36px)}.story-layout{grid-template-columns:1fr;gap:30px}.story-photo,.story-photo img{height:360px;min-height:360px}.story-copy h2{font-size:40px}.collection-toolbar{align-items:flex-start}.category-list{gap:5px}.category-chip{padding:7px 9px;font-size:7px}.search-box{width:100%}.search-box input{width:100%}.product-grid{grid-template-columns:1fr 1fr;gap:11px}.product-image-wrap{height:180px}.product-card-body{padding:13px 11px}.product-card h3{font-size:17px}.product-description{font-size:9px;min-height:34px}.product-card-foot{align-items:flex-start;flex-direction:column}.product-price{font-size:17px}.add-button{width:100%;padding:9px 5px}.details-button{font-size:7px}.quote-banner{min-height:360px}.promise-strip{grid-template-columns:1fr}.promise-item{padding:22px;border-right:0;border-bottom:1px solid rgba(196,164,106,.15)}.footer-layout{grid-template-columns:1fr 1fr;gap:25px}.footer-brand{grid-column:1/-1}.footer-column:last-child{grid-column:auto}.footer-bottom{flex-direction:column;gap:8px}.detail-grid,.form-grid,.settings-grid{grid-template-columns:1fr}.detail-photo{aspect-ratio:16/10}.modal-body{padding:16px}.cart-drawer{width:100%}.admin-topbar{height:66px;padding:0 16px}.admin-topbar .brand-main{font-size:18px}.admin-view-link{font-size:7px}.admin-main{width:calc(100% - 30px);padding:30px 0 60px}.login-panel{padding:27px 20px;margin:15px auto}.admin-welcome{align-items:flex-start;flex-direction:column}.admin-welcome .gold-button{width:100%}.admin-tabs{overflow:auto;flex-wrap:nowrap}.admin-tab{white-space:nowrap;padding:11px 12px}.stat-grid{gap:8px}.stat-card{padding:14px}.stat-card strong{font-size:25px}.admin-panel{padding:15px}.admin-panel-head{align-items:flex-start;flex-direction:column}.admin-list-row{align-items:flex-start;flex-direction:column}.admin-row-actions{width:100%}.admin-row-actions>*{flex:1}.admin-item-main{width:100%}.admin-modal .modal-body{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+  
+
+/* Single-file Android Admin safeguards and responsive refinements */
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body.admin-page { min-width: 320px; overflow-x: hidden; }
+.admin-topbar, .admin-main { width: 100%; }
+.admin-modal-backdrop[hidden] { display: none !important; }
+.admin-modal-backdrop:not(.open) { pointer-events: none; }
+.admin-modal-backdrop.open { pointer-events: auto; }
+.admin-panel, .settings-card, .stat-card, .login-panel { overflow-wrap: anywhere; }
+.admin-row-actions button, .admin-row-actions select { min-height: 38px; }
+.form-field input, .form-field textarea, .form-field select { max-width: 100%; }
+@media (max-width: 420px) {
+  .admin-topbar { padding-left: 13px; padding-right: 13px; }
+  .admin-topbar .brand-main { font-size: 17px; letter-spacing: .12em; }
+  .admin-topbar .brand-sub { letter-spacing: .16em; }
+  .admin-view-link { font-size: 7px; }
+  .admin-main { width: calc(100% - 24px); padding-top: 24px; }
+  .login-panel { padding: 25px 16px; }
+  .admin-panel { padding: 13px; }
+  .stat-card strong { font-size: 23px; }
+}
+
+  
+.order-status-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 22px}.order-status-tab{padding:11px 13px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px}.order-status-tab.active{background:var(--gold);color:#17130c;font-weight:700}.order-status-tab b{margin-left:6px}.live-indicator{color:var(--green);font-size:10px}.order-status-tabs .order-status-tab:focus-visible{outline:2px solid var(--gold2)}
+
+/* SWEETPARK Visual Live Editor */
+.visual-editor{border:1px solid var(--line);background:#11100d;overflow:hidden}
+.ve-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;border-bottom:1px solid var(--line);background:#17140f}
+.ve-toolbar-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ve-status{font-size:9px;color:var(--gold2);letter-spacing:.08em}
+
+
+.ve-sidebar h3{font:22px var(--serif);margin:0 0 5px}.ve-sidebar p{color:var(--muted);font-size:10px;line-height:1.7}
+.ve-selected-label{color:var(--gold2);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin:17px 0 9px}
+.ve-field{display:grid;gap:8px;margin:12px 0}.ve-field label{font-size:9px;color:#d5cbb9;letter-spacing:.1em;text-transform:uppercase}
+.ve-field textarea,.ve-field input,.ve-version-select{width:100%;padding:10px 11px;border:1px solid var(--line);background:#0d0c0a;color:var(--cream);outline:none;font-size:11px;border-radius:0}
+.ve-field textarea{min-height:115px;resize:vertical;line-height:1.6}.ve-field input:focus,.ve-field textarea:focus,.ve-version-select:focus{border-color:var(--gold)}
+.ve-help{font-size:9px;color:var(--muted);line-height:1.65}.ve-image-preview{width:100%;height:150px;object-fit:cover;background:#080705;border:1px solid var(--line)}
+.ve-slide-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0;padding:12px;border:1px solid var(--line);background:#100e0b}
+.ve-slide-tools strong{grid-column:1/-1;color:var(--gold2);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.ve-slide-tools button{padding:8px 7px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:8px}
+.ve-slide-tools button:disabled{opacity:.35;cursor:not-allowed}.ve-slide-tools .ve-add-slide{grid-column:1/-1;color:var(--gold2);border-color:var(--gold)}
+
+
+
+
+
+.ve-history{padding:12px 0 0;border-top:1px solid var(--line);margin-top:16px}
+.ve-history-row{display:flex;gap:8px;align-items:center}.ve-history-row>*{min-width:0;flex:1}
+.ve-empty{padding:17px;border:1px dashed var(--line);color:var(--muted);font-size:10px;line-height:1.8}
+.ve-danger{color:var(--red)!important;border-color:rgba(213,139,126,.45)!important}
+@media(max-width:900px){.ve-preview-stage.mobile{height:780px}}
+@media(max-width:640px){.ve-toolbar{align-items:flex-start}.ve-preview-stage.mobile{height:760px}}
+
+
+/* SWEETPARK direct homepage content manager */
+.homepage-manager{display:grid;gap:18px;min-width:0}
+.hp-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px;background:#15120e;border:1px solid rgba(196,164,106,.24)}
+.hp-toolbar h2{margin:7px 0 5px;font-family:Georgia,serif;font-size:25px;font-weight:400;color:var(--cream)}
+.hp-toolbar p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.6;max-width:650px}
+.hp-status{display:block;color:var(--gold2);font-size:9px;letter-spacing:.09em;text-transform:uppercase}
+.hp-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hp-section{padding:20px;background:#15120e;border:1px solid rgba(196,164,106,.18);min-width:0}
+.hp-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.hp-section-heading span,.hp-slide-heading span{display:block;color:var(--gold2);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.hp-section-heading h3{margin:0;color:var(--cream);font-family:Georgia,serif;font-size:20px;font-weight:400}
+.hp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.hp-field{display:grid;gap:6px;min-width:0}
+.hp-field label,.hp-image-field>label{color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.hp-field input,.hp-field textarea,.hp-image-url-row input,.hp-history-row select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);background:#0d0b08;color:var(--cream);font:inherit;font-size:12px;outline:none;border-radius:0}
+.hp-field input:focus,.hp-field textarea:focus,.hp-image-url-row input:focus,.hp-history-row select:focus{border-color:var(--gold)}
+.hp-field textarea{resize:vertical;line-height:1.6}
+.hp-wide{grid-column:1/-1}
+.hp-slide-list{display:grid;gap:14px}
+.hp-slide-card,.hp-promise-card{padding:16px;border:1px solid rgba(196,164,106,.2);background:#100e0b;min-width:0}
+.hp-slide-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.hp-slide-heading strong{display:block;color:var(--cream);font-family:Georgia,serif;font-size:16px;font-weight:400}
+.hp-danger{padding:8px 10px;border:1px solid #80504a;background:transparent;color:#e3a39a;font-size:8px;letter-spacing:.1em}
+.hp-danger:disabled{opacity:.35;cursor:not-allowed}
+.hp-image-field{display:grid;gap:9px;min-width:0}
+.hp-image-field img{width:100%;height:150px;object-fit:cover;background:#090806;border:1px solid var(--line)}
+.hp-image-field img[hidden]{display:none}
+.hp-upload-label{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;border:1px dashed var(--gold);color:var(--gold2);font-size:10px;cursor:pointer}
+.hp-upload-label input{max-width:230px;color:var(--muted);font-size:10px}
+.hp-image-url-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.hp-help{margin:0;color:var(--muted);font-size:9px;line-height:1.6}
+.hp-promise-card h4{margin:0 0 12px;color:var(--gold2);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.hp-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.hp-bottom-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 18px;background:#15120e;border:1px solid rgba(196,164,106,.24)}
+.hp-bottom-actions>div{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.hp-toolbar{padding:15px}.hp-section{padding:14px}.hp-grid{grid-template-columns:1fr}.hp-wide{grid-column:auto}.hp-toolbar-actions{width:100%}.hp-toolbar-actions button{flex:1}.hp-image-url-row,.hp-history-row{grid-template-columns:1fr}.hp-upload-label{align-items:flex-start;flex-direction:column}.hp-upload-label input{max-width:100%;width:100%}.hp-bottom-actions{align-items:flex-start}.hp-bottom-actions>div{width:100%}.hp-bottom-actions button{flex:1}}
+
+</style>
+</head>
+<body class="admin-page">
+<div class="admin-page" id="adminRoot">
+<header class="admin-topbar">
+<div class="brand"><span class="brand-main">SWEETPARK</span><span class="brand-sub">STORE MANAGEMENT</span></div>
+<div class="admin-top-actions"><button class="small-outline" hidden="" id="logoutButton" type="button">Log out</button></div>
+</header>
+<main class="admin-main">
+<section class="login-panel" id="loginPanel">
+<div class="login-decoration"><span>SP</span></div>
+<div class="eyebrow centered">SWEETPARK · PRIVATE AREA</div>
+<h1 id="loginHeading">Admin sign in.</h1>
+<p id="loginDescription">Private access for authorised SWEETPARK staff only.</p>
+<form class="admin-form" id="loginForm">
+<div class="form-field"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="Enter your admin email"></div>
+<div class="form-field" id="loginPasswordField"><label for="adminPassword">Admin password</label><input autocomplete="current-password" id="adminPassword" required placeholder="Enter your password" type="password"/></div>
+<button class="gold-button full-width" id="loginSubmit" type="submit">SIGN IN <span>→</span></button>
+<p class="form-error" id="loginError" role="alert"></p>
+</form>
+<form class="admin-form" hidden id="invitedPasswordForm">
+<div class="form-field"><label for="invitedEmail">Authorised email</label><input id="invitedEmail" type="email" autocomplete="username" readonly></div>
+<div class="form-field"><label for="invitedPassword">New password</label><input id="invitedPassword" type="password" autocomplete="new-password" minlength="12" required placeholder="At least 12 characters"></div>
+<div class="form-field"><label for="invitedPasswordConfirm">Confirm password</label><input id="invitedPasswordConfirm" type="password" autocomplete="new-password" minlength="12" required placeholder="Repeat your password"></div>
+<button class="gold-button full-width" id="invitedPasswordSubmit" type="submit">SET PASSWORD →</button>
+<button class="small-outline" type="button" id="cancelInviteSetup">Cancel</button>
+<p class="form-error" id="invitedPasswordError" role="alert"></p>
+</form>
+<p class="form-error" id="authNotice" role="status" aria-live="polite" hidden></p>
+<p class="login-footnote">Accounts are issued by the SWEETPARK administrator only. Public registration is unavailable.</p>
+</section>
+<section class="admin-workspace" hidden="" id="adminWorkspace">
+<div class="admin-welcome">
+<div><div class="eyebrow">SWEETPARK CONTROL PANEL</div><h1>Good day. <em>Let's manage your store.</em></h1><p>Manage products, customer orders and edit your customer homepage visually.</p></div>
+<span class="eyebrow">DIRECT HOMEPAGE CONTENT MANAGEMENT</span>
+</div>
+<nav aria-label="Admin sections" class="admin-tabs">
+<button class="admin-tab active" data-tab="overview" type="button">Overview</button>
+<button class="admin-tab" data-tab="products" type="button">Products</button>
+<button class="admin-tab" data-tab="categories" type="button">Categories</button>
+<button class="admin-tab" data-tab="orders" type="button">Orders <b id="orderTabCount">0</b></button>
+<button class="admin-tab" data-tab="editor" type="button">Homepage Content</button>
+<button class="admin-tab" data-tab="settings" type="button">Settings</button>
+</nav>
+<div id="adminContent"></div>
+</section>
+</main>
+<div class="admin-modal-backdrop" hidden="True" id="adminModalBackdrop">
+<section aria-labelledby="adminModalTitle" aria-modal="true" class="admin-modal" role="dialog">
+<div class="modal-heading"><h2 id="adminModalTitle">Product</h2><button aria-label="Close" class="close-icon" id="adminModalClose" type="button">×</button></div>
+<div class="modal-body" id="adminModalBody"></div>
+</section>
+</div>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+const SUPABASE_URL="https://mvchywulqcbcnwtdihff.supabase.co";
+const PUBLIC_KEY="sb_publishable_fqKqpKDXxPerMRz2xaFAjA_2LzKkQou";
+const CART_KEY="sweetPark_cloud_cart_v1";
+const emptyStore=()=>({products:[],categories:[],orders:[],settings:{deliveryFee:0,deliveryFeeSet:false,currency:"LKR"}});
+let store=emptyStore(), token="", adminEmail="", admin=false;
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeImage=value=>{try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";}catch{return "";}};
+const makeId=()=>{const a=crypto.getRandomValues(new Uint8Array(16));a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;const s=[...a].map(n=>n.toString(16).padStart(2,"0")).join("");return s.slice(0,8)+"-"+s.slice(8,12)+"-"+s.slice(12,16)+"-"+s.slice(16,20)+"-"+s.slice(20);};
+let memoryCart=[];
+const readCart=()=>{try{const raw=JSON.parse(localStorage.getItem(CART_KEY)||"[]");return Array.isArray(raw)?raw.filter(x=>x&&typeof x.id==="string"&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=99):[];}catch{return memoryCart;}};
+const writeCart=cart=>{memoryCart=cart;try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch{}return true;};
+const readStore=()=>store;
+async function request(path,{method="GET",body,auth=false,prefer,form=false}={}){
+  if(auth&&!token)throw new Error("Please sign in first.");
+  const headers={"apikey":PUBLIC_KEY};
+  if(auth)headers.Authorization="Bearer "+token;
+  if(body!==undefined&&!form)headers["Content-Type"]="application/json";
+  if(prefer)headers.Prefer=prefer;
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),18000);
+  let r;
+  try{r=await fetch(SUPABASE_URL+path,{method,headers,body:body===undefined?undefined:form?body:JSON.stringify(body),signal:controller.signal});}
+  catch{throw new Error("Cannot reach SWEETPARK's server. Check your internet connection and try again.");}
+  finally{clearTimeout(timer);}
+  const raw=await r.text();let data=null;try{data=raw?JSON.parse(raw):null;}catch{}
+  if(!r.ok)throw new Error(data?.message||data?.msg||data?.error_description||"Server request failed ("+r.status+").");
+  return data;
+}
+const rest=(path,opts)=>request("/rest/v1/"+path,opts);
+async function list(table,params,auth){
+  const all=[];for(let offset=0;;offset+=500){
+    const rows=await rest(table+"?"+params+"&limit=500&offset="+offset,{auth});
+    if(!Array.isArray(rows))throw new Error("Unexpected database response.");
+    all.push(...rows);if(rows.length<500)break;
+  }return all;
+}
+const mapProduct=p=>({id:p.id,name:p.name,price:Number(p.price),category:p.category,description:p.description,ingredients:p.ingredients,image:safeImage(p.image_url),featured:p.featured,active:p.active});
+const mapCategory=c=>({id:c.id,name:c.name,image:safeImage(c.image_url),active:c.active!==false,sortOrder:Number(c.sort_order||0)});
+const mapOrder=o=>({id:o.id,createdAt:o.created_at,customer:{name:o.customer_name,phone:o.customer_phone,address:o.customer_address},note:o.note,fulfilment:o.fulfilment,items:o.items,subtotal:Number(o.subtotal),deliveryFee:Number(o.delivery_fee),deliveryFeePending:o.delivery_fee_pending,total:Number(o.total),status:o.status});
+async function refresh(asAdmin=false){
+  const [products,categories,settings,orders]=await Promise.all([
+    list("sweetpark_products","select=*&order=created_at.desc,id.asc"+(asAdmin?"":"&active=eq.true"),asAdmin),
+    list("sweetpark_categories","select=*&order=sort_order.asc,name.asc"+(asAdmin?"":"&active=eq.true"),asAdmin),
+    rest("sweetpark_settings?select=delivery_fee,delivery_fee_set&id=eq.true",{auth:asAdmin}),
+    asAdmin?list("sweetpark_orders","select=*&order=created_at.desc,id.asc",true):Promise.resolve([])
+  ]);
+  if(!settings?.length)throw new Error("Store settings are missing. Contact SWEETPARK.");
+  store={products:products.map(mapProduct),categories:categories.map(mapCategory),orders:orders.map(mapOrder),settings:{deliveryFee:Number(settings[0].delivery_fee),deliveryFeeSet:settings[0].delivery_fee_set,currency:"LKR"}};
+  return store;
+}
+async function authorizeAdminToken(accessToken){
+  if(typeof accessToken!=="string"||!accessToken)throw new Error("No valid authentication session was received.");
+  token=accessToken;adminEmail="";admin=false;
+  try{
+    const user=await request("/auth/v1/user",{auth:true});
+    if(!user?.id||!user?.email)throw new Error("The account could not be verified.");
+    const allowed=await rest("rpc/sweetpark_is_admin",{method:"POST",body:{},auth:true});
+    if(allowed!==true)throw new Error("This account does not have SWEETPARK admin permission.");
+    adminEmail=user.email;admin=true;return adminEmail;
+  }catch(e){token="";adminEmail="";admin=false;throw e;}
+}
+async function signIn(email,password){
+  const result=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});
+  if(!result?.access_token)throw new Error("Sign-in failed.");
+  return authorizeAdminToken(result.access_token);
+}
+async function setInvitedPassword(password){
+  needAdmin();
+  if(typeof password!=="string"||password.length<12)throw new Error("Choose a password of at least 12 characters.");
+  if(await rest("rpc/sweetpark_is_admin",{method:"POST",body:{},auth:true})!==true){
+    await signOut().catch(()=>{});throw new Error("Admin permission is no longer available. Contact SWEETPARK.");
+  }
+  await request("/auth/v1/user",{method:"PUT",body:{password},auth:true});
+}
+async function signOut(){try{if(token)await request("/auth/v1/logout",{method:"POST",auth:true});}finally{token="";adminEmail="";admin=false;store=emptyStore();}}
+function needAdmin(){if(!admin||!token)throw new Error("Admin access is required.");}
+async function saveProduct(p,editing){needAdmin();const row={name:p.name,price:p.price,category:p.category,description:p.description,ingredients:p.ingredients,image_url:safeImage(p.image),featured:!!p.featured,active:p.active!==false};
+  return editing?rest("sweetpark_products?id=eq."+encodeURIComponent(p.id),{method:"PATCH",body:row,auth:true,prefer:"return=representation"}):rest("sweetpark_products",{method:"POST",body:row,auth:true,prefer:"return=representation"});}
+async function deleteProduct(id){needAdmin();return rest("sweetpark_products?id=eq."+encodeURIComponent(id),{method:"DELETE",auth:true,prefer:"return=representation"});}
+async function saveCategory(c,editing){
+  needAdmin();
+  return rest("rpc/sweetpark_save_category",{method:"POST",auth:true,body:{p_id:editing?c.id:null,p_name:c.name,p_image_url:safeImage(c.image)||null,p_active:!!c.active,p_sort_order:Number(c.sortOrder)||0}});
+}
+async function deleteCategory(id){needAdmin();return rest("rpc/sweetpark_delete_category",{method:"POST",auth:true,body:{p_id:id}});}
+async function saveSettings(s){needAdmin();return rest("sweetpark_settings?id=eq.true",{method:"PATCH",auth:true,body:{delivery_fee:s.deliveryFee,delivery_fee_set:s.deliveryFeeSet},prefer:"return=representation"});}
+async function updateOrder(id,status){needAdmin();return rest("sweetpark_orders?id=eq."+encodeURIComponent(id),{method:"PATCH",auth:true,body:{status},prefer:"return=representation"});}
+async function placeOrder(order){return rest("rpc/sweetpark_place_order",{method:"POST",body:{p_id:order.id,p_name:order.customer.name,p_phone:order.customer.phone,p_address:order.customer.address,p_note:order.note,p_fulfilment:order.fulfilment,p_items:order.items.map(({id,qty})=>({id,qty}))}});}
+async function changePassword(current,next){needAdmin();await signIn(adminEmail,current);await request("/auth/v1/user",{method:"PUT",body:{password:next},auth:true});}
+async function uploadImage(dataUrl,filename="product.jpg"){
+  needAdmin();const blob=await (await fetch(dataUrl)).blob();
+  const form=new FormData();form.append("file",blob,filename);
+  const result=await request("/functions/v1/sweetpark-media",{method:"POST",auth:true,body:form,form:true});
+  const url=safeImage(result?.url);
+  if(!url)throw new Error("R2 upload has not returned a valid image URL.");
+  return url;
+}
+  const money = amount => "LKR " + Number(amount||0).toLocaleString("en-LK",{maximumFractionDigits:2});
+  let toastTimer;
+  const toast = message => {
+    let el=document.getElementById("toast");
+    if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el);}
+    el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+  };
+  const compressImage = (file,maxDimension=900,quality=.66) => new Promise((resolve,reject) => {
+    if(!file || !file.type.startsWith("image/")) return reject(new Error("Please choose an image file."));
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("Could not read this image."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("Could not open this image."));
+      img.onload=()=>{
+        const max=maxDimension,scale=Math.min(1,max/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",quality));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  const observeReveals = root => {
+    const nodes=[...(root||document).querySelectorAll(".reveal:not(.visible)")];
+    if(!("IntersectionObserver" in window)){nodes.forEach(n=>n.classList.add("visible"));return;}
+    if(!window.spRevealObserver) window.spRevealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");window.spRevealObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+    nodes.forEach(node=>window.spRevealObserver.observe(node));
+  };
+  const openModal = (title,html) => {
+    const backdrop=document.getElementById("modalBackdrop");
+    if(!backdrop) return;
+    document.getElementById("modalTitle").textContent=title;
+    document.getElementById("modalBody").innerHTML=html;
+    backdrop.hidden=false;
+    backdrop.classList.add("open");document.body.classList.add("modal-open");
+  };
+  const closeModal = () => {
+    const el=document.getElementById("modalBackdrop");
+    if(el){el.classList.remove("open");el.hidden=true;}
+    document.body.classList.remove("modal-open");
+  };
+
+async function loadHomepageEditorState(){needAdmin();return rest("rpc/sweetpark_get_homepage_editor_state",{method:"POST",body:{},auth:true});}
+async function saveHomepageDraft(content){needAdmin();return rest("rpc/sweetpark_save_homepage_draft",{method:"POST",body:{p_content:content},auth:true});}
+async function publishHomepage(content){needAdmin();return rest("rpc/sweetpark_publish_homepage",{method:"POST",body:{p_content:content},auth:true});}
+async function getHomepageVersions(limit=20){needAdmin();return rest("rpc/sweetpark_get_homepage_versions",{method:"POST",body:{p_limit:limit},auth:true});}
+async function restoreHomepageVersion(versionId){needAdmin();return rest("rpc/sweetpark_restore_homepage_version",{method:"POST",body:{p_version_id:versionId},auth:true});}
+window.SweetPark={esc,safeImage,readStore,readCart,writeCart,money,makeId,toast,compressImage,observeReveals,openModal,closeModal,refresh,signIn,authorizeAdminToken,setInvitedPassword,signOut,saveProduct,deleteProduct,saveCategory,deleteCategory,saveSettings,updateOrder,placeOrder,changePassword,uploadImage,loadHomepageEditorState,saveHomepageDraft,publishHomepage,getHomepageVersions,restoreHomepageVersion};
+})();
+
+</script>
+<script>
+
+
+(() => {
+  "use strict";
+  const SP=window.SweetPark,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  let store=SP.readStore(),activeTab="overview",editingId=null,pendingImage="",editingCategoryId=null,pendingCategoryImage="",categoryImageProcessing=false,sessionUnlocked=false,saving=false,imageProcessing=false,orderFilter="New",refreshPromise=null,lastRendered="";
+  const isUnlocked=()=>sessionUnlocked;
+
+  const DEFAULT_HOMEPAGE_CONTENT = {"topline":"A LITTLE JOY IN EVERY BITE ✦ MADE WITH CARE AT SWEETPARK","brandTagline":"A little joy in every bite","navigation":{"home":"Home","story":"Our story","collection":"Collection","contact":"Contact","myOrders":"My Orders","bag":"Bag"},"introKicker":"A little joy in every bite","introTagline":"MADE WITH CARE · SHARED WITH LOVE","heroSlides":[{"eyebrow":"WELCOME TO SWEETPARK","title":"A taste of","highlight":"something special.","description":"Discover lovely treats and thoughtful creations for everyday moments, little celebrations and everything worth sharing.","primaryLabel":"EXPLORE OUR COLLECTION","secondaryLabel":"DISCOVER OUR STORY","image":"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=2200&q=85","bottomNote":"SCROLL TO DISCOVER","sideMark":"SWEET MOMENTS · EST. SWEETPARK"}],"story":{"image":"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85","eyebrow":"A LITTLE ABOUT US","title":"Made for moments","highlight":"that matter.","paragraph1":"At SWEETPARK, we believe a thoughtful treat can turn an ordinary moment into a lovely memory. Explore our growing collection and find something made for you.","paragraph2":"Every product can have its own photo, description and ingredient details, so you can choose with confidence.","signatureLead":"With love,","signatureName":"SWEETPARK"},"collection":{"eyebrow":"THE SWEETPARK COLLECTION","title":"From our collection","description":"Find your next favourite. Select a product to discover its details and ingredients."},"quote":{"image":"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=85","eyebrow":"A MOMENT TO MAKE YOURS","title":"Good things are","highlight":"meant to be shared.","buttonLabel":"FIND YOUR FAVOURITE"},"promises":[{"icon":"✧","title":"Made with care","description":"Thoughtful details in every order"},{"icon":"◇","title":"Easy ordering","description":"Choose delivery or takeaway"},{"icon":"♡","title":"Cash on delivery","description":"Pay when you receive your order"}],"footer":{"tagline":"A little joy in every bite","description":"A lovely place to discover something special. Thank you for visiting SWEETPARK.","contact":"Contact details will be added here.","bottomLine":"MADE WITH CARE.","exploreHeading":"EXPLORE","ordersHeading":"ORDERS","contactHeading":"CONTACT","deliveryLine":"Delivery · Takeaway","paymentLine":"Cash on delivery","copyrightSuffix":"SWEETPARK. ALL RIGHTS RESERVED."}};
+  let homepageDraft=null,homepagePublished=null,homepageVersions=[],homepageDirty=false,homepageUploadBusy=false,homepageLoading=false;
+  const veClone=value=>JSON.parse(JSON.stringify(value));
+  const veGet=(root,path)=>String(path||"").split(".").reduce((v,k)=>v==null?undefined:v[k],root);
+  const veSet=(root,path,value)=>{const keys=String(path||"").split(".");let node=root;for(let i=0;i<keys.length-1;i++){const key=keys[i];if(node[key]===undefined||node[key]===null)node[key]=/^\d+$/.test(keys[i+1])?[]:{};node=node[key];}node[keys[keys.length-1]]=value;};
+  const veMerge=(base,incoming)=>{if(!incoming||typeof incoming!=="object"||Array.isArray(incoming))return veClone(base);const out=veClone(base);for(const [k,v] of Object.entries(incoming)){if(Array.isArray(v))out[k]=veClone(v);else if(v&&typeof v==="object")out[k]=veMerge(out[k]&&typeof out[k]==="object"?out[k]:{},v);else if(v!==undefined)out[k]=v;}return out;};
+
+  function hpField(label,key,options={}){
+    const value=String(veGet(homepageDraft,key)??"");
+    const id="hp_"+key.replace(/[^a-zA-Z0-9_-]/g,"_");
+    const wide=options.wide?" hp-wide":"";
+    if(options.textarea){
+      return `<div class="hp-field${wide}"><label for="${id}">${SP.esc(label)}</label><textarea id="${id}" data-homepage-field="${key}" rows="${options.rows||3}" maxlength="${options.maxlength||2000}">${SP.esc(value)}</textarea></div>`;
+    }
+    return `<div class="hp-field${wide}"><label for="${id}">${SP.esc(label)}</label><input id="${id}" type="text" data-homepage-field="${key}" value="${SP.esc(value)}" maxlength="${options.maxlength||500}"></div>`;
+  }
+  function hpImageField(label,key){
+    const value=String(veGet(homepageDraft,key)||"");
+    const url=SP.safeImage(value);
+    return `<div class="hp-image-field hp-wide">
+      <label>${SP.esc(label)}</label>
+      <img data-homepage-preview="${key}" src="${SP.esc(url)}" alt="${SP.esc(label)}" ${url?"":"hidden"}>
+      <label class="hp-upload-label">Upload replacement photo<input type="file" accept="image/*" data-homepage-image="${key}"></label>
+      <div class="hp-image-url-row"><input type="url" data-homepage-image-url="${key}" value="${SP.esc(url)}" placeholder="Or paste an HTTPS image URL"><button type="button" class="admin-secondary" data-homepage-action="apply-image-url" data-key="${key}">APPLY URL</button></div>
+      <p class="hp-help">Images are uploaded to your existing SWEETPARK media storage. Save Draft or Publish Live after uploading.</p>
+    </div>`;
+  }
+  function homepageManagerHTML(){
+    const slides=Array.isArray(homepageDraft?.heroSlides)&&homepageDraft.heroSlides.length?homepageDraft.heroSlides:[veClone(DEFAULT_HOMEPAGE_CONTENT.heroSlides[0])];
+    const promises=Array.isArray(homepageDraft?.promises)?homepageDraft.promises:veClone(DEFAULT_HOMEPAGE_CONTENT.promises);
+    return `<section class="homepage-manager" id="homepageManagerRoot">
+      <div class="hp-toolbar">
+        <div><div class="eyebrow">SWEETPARK WEBSITE CONTENT</div><h2>Homepage Content Manager</h2><p>Edit your customer website content directly from this admin page. No preview window is required.</p><span class="hp-status" id="homepageStatus">Loading saved content…</span></div>
+        <div class="hp-toolbar-actions"><button class="admin-secondary" type="button" data-homepage-action="reload">RELOAD</button><button class="admin-secondary" type="button" data-homepage-action="save-draft">SAVE DRAFT</button><button class="admin-primary" type="button" data-homepage-action="publish">PUBLISH LIVE ↗</button></div>
+      </div>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>01 · BRAND & INTRODUCTION</span><h3>Top announcement and brand text</h3></div></div>
+        <div class="hp-grid">
+          ${hpField("Top announcement bar","topline",{wide:true})}
+          ${hpField("Brand tagline","brandTagline")}
+          ${hpField("Intro kicker","introKicker")}
+          ${hpField("Intro tagline","introTagline")}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>02 · NAVIGATION</span><h3>Menu labels</h3></div></div>
+        <div class="hp-grid">
+          ${hpField("Home","navigation.home")}
+          ${hpField("Our story","navigation.story")}
+          ${hpField("Collection","navigation.collection")}
+          ${hpField("Contact","navigation.contact")}
+          ${hpField("My Orders","navigation.myOrders")}
+          ${hpField("Bag","navigation.bag")}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>03 · HERO SLIDER</span><h3>Main homepage slides</h3></div><button type="button" class="admin-secondary" data-homepage-action="add-slide">+ ADD SLIDE</button></div>
+        <div class="hp-slide-list">
+          ${slides.map((slide,i)=>`<article class="hp-slide-card">
+            <div class="hp-slide-heading"><div><span>HERO SLIDE ${i+1}</span><strong>${SP.esc(String(slide.title||"New slide"))} ${SP.esc(String(slide.highlight||""))}</strong></div><button type="button" class="hp-danger" data-homepage-action="remove-slide" data-index="${i}" ${slides.length<=1?"disabled":""}>REMOVE</button></div>
+            ${hpImageField("Hero background photo","heroSlides."+i+".image")}
+            <div class="hp-grid">
+              ${hpField("Eyebrow","heroSlides."+i+".eyebrow")}
+              ${hpField("Heading","heroSlides."+i+".title")}
+              ${hpField("Highlighted heading","heroSlides."+i+".highlight")}
+              ${hpField("Description","heroSlides."+i+".description",{textarea:true,wide:true,rows:3})}
+              ${hpField("Primary button text","heroSlides."+i+".primaryLabel")}
+              ${hpField("Secondary button text","heroSlides."+i+".secondaryLabel")}
+              ${hpField("Bottom note","heroSlides."+i+".bottomNote")}
+              ${hpField("Side label","heroSlides."+i+".sideMark")}
+            </div>
+          </article>`).join("")}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>04 · OUR STORY</span><h3>Story section</h3></div></div>
+        <div class="hp-grid">
+          ${hpImageField("Story photo","story.image")}
+          ${hpField("Eyebrow","story.eyebrow")}
+          ${hpField("Heading","story.title")}
+          ${hpField("Highlighted heading","story.highlight")}
+          ${hpField("Paragraph 1","story.paragraph1",{textarea:true,wide:true,rows:4})}
+          ${hpField("Paragraph 2","story.paragraph2",{textarea:true,wide:true,rows:4})}
+          ${hpField("Signature lead","story.signatureLead")}
+          ${hpField("Signature name","story.signatureName")}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>05 · COLLECTION</span><h3>Collection section text</h3></div></div>
+        <div class="hp-grid">
+          ${hpField("Eyebrow","collection.eyebrow")}
+          ${hpField("Heading","collection.title")}
+          ${hpField("Description","collection.description",{textarea:true,wide:true,rows:3})}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>06 · FEATURE BANNER</span><h3>Promotional banner</h3></div></div>
+        <div class="hp-grid">
+          ${hpImageField("Banner background photo","quote.image")}
+          ${hpField("Eyebrow","quote.eyebrow")}
+          ${hpField("Heading","quote.title")}
+          ${hpField("Highlighted heading","quote.highlight")}
+          ${hpField("Button text","quote.buttonLabel")}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>07 · STORE PROMISES</span><h3>Customer benefit cards</h3></div></div>
+        <div class="hp-grid">
+          ${promises.map((p,i)=>`<article class="hp-promise-card hp-wide"><h4>Promise ${i+1}</h4><div class="hp-grid">
+            ${hpField("Icon / symbol","promises."+i+".icon")}
+            ${hpField("Heading","promises."+i+".title")}
+            ${hpField("Description","promises."+i+".description",{textarea:true,wide:true,rows:2})}
+          </div></article>`).join("")}
+        </div>
+      </section>
+
+      <section class="hp-section">
+        <div class="hp-section-heading"><div><span>08 · FOOTER</span><h3>Footer content and contact details</h3></div></div>
+        <div class="hp-grid">
+          ${hpField("Footer tagline","footer.tagline")}
+          ${hpField("Footer description","footer.description",{textarea:true,wide:true,rows:3})}
+          ${hpField("Contact details","footer.contact",{textarea:true,wide:true,rows:3})}
+          ${hpField("Bottom line","footer.bottomLine")}
+          ${hpField("Explore heading","footer.exploreHeading")}
+          ${hpField("Orders heading","footer.ordersHeading")}
+          ${hpField("Contact heading","footer.contactHeading")}
+          ${hpField("Delivery line","footer.deliveryLine")}
+          ${hpField("Payment line","footer.paymentLine")}
+          ${hpField("Copyright text","footer.copyrightSuffix",{wide:true})}
+        </div>
+      </section>
+
+      <section class="hp-section hp-history">
+        <div class="hp-section-heading"><div><span>09 · VERSION HISTORY</span><h3>Restore an earlier homepage</h3></div></div>
+        <div class="hp-history-row"><select id="homepageVersionSelect"><option value="">Loading saved versions…</option></select><button class="admin-secondary" type="button" data-homepage-action="restore-version">RESTORE TO DRAFT</button></div>
+        <p class="hp-help">Restoring a version changes the draft only. It will not appear on the customer website until you publish it.</p>
+      </section>
+
+      <div class="hp-bottom-actions"><span class="hp-status" id="homepageStatusBottom">Changes are not published yet.</span><div><button class="admin-secondary" type="button" data-homepage-action="save-draft">SAVE DRAFT</button><button class="admin-primary" type="button" data-homepage-action="publish">PUBLISH LIVE ↗</button></div></div>
+    </section>`;
+  }
+  function hpStatus(message){
+    const a=$("#homepageStatus"),b=$("#homepageStatusBottom");
+    if(a)a.textContent=message;if(b)b.textContent=message;
+  }
+  function hpMarkDirty(){
+    homepageDirty=true;
+    hpStatus("UNSAVED CHANGES · NOT YET PUBLISHED");
+  }
+  function renderHomepageManager(){
+    if(activeTab!=="editor")return;
+    $("#adminContent").innerHTML=homepageManagerHTML();
+    if(homepageVersions.length){
+      const select=$("#homepageVersionSelect");
+      if(select)select.innerHTML='<option value="">Choose a saved version…</option>'+homepageVersions.map(v=>`<option value="${Number(v.id)}">${SP.esc(v.action||"Saved")} · ${new Date(v.created_at||v.createdAt).toLocaleString()}</option>`).join("");
+    }else{
+      const select=$("#homepageVersionSelect");
+      if(select)select.innerHTML='<option value="">No saved versions yet</option>';
+    }
+  }
+  async function hpLoadVersions(){
+    try{homepageVersions=await SP.getHomepageVersions(20)||[];if(!Array.isArray(homepageVersions))homepageVersions=[];const select=$("#homepageVersionSelect");if(select)select.innerHTML='<option value="">Choose a saved version…</option>'+homepageVersions.map(v=>`<option value="${Number(v.id)}">${SP.esc(v.action||"Saved")} · ${new Date(v.created_at||v.createdAt).toLocaleString()}</option>`).join("");}
+    catch(err){homepageVersions=[];const select=$("#homepageVersionSelect");if(select)select.innerHTML='<option value="">Version history unavailable</option>';}
+  }
+  async function openHomepageManager(){
+    if(homepageLoading)return;
+    homepageLoading=true;
+    $("#adminContent").innerHTML='<section class="admin-panel"><p>Loading homepage content from Supabase…</p></section>';
+    try{
+      const state=await SP.loadHomepageEditorState();
+      const draft=state?.draft_content||state?.draftContent||{};
+      const published=state?.published_content||state?.publishedContent||{};
+      homepageDraft=veMerge(DEFAULT_HOMEPAGE_CONTENT,draft);
+      homepagePublished=veMerge(DEFAULT_HOMEPAGE_CONTENT,published);
+      homepageDirty=false;
+      renderHomepageManager();
+      await hpLoadVersions();
+      hpStatus(Object.keys(draft||{}).length?"SAVED DRAFT LOADED":"DEFAULT CONTENT LOADED · READY TO EDIT");
+    }catch(err){
+      $("#adminContent").innerHTML=`<section class="admin-panel"><h2>Homepage content could not be loaded</h2><p>${SP.esc(err.message||"Check the homepage content SQL migration and admin access.")}</p><button type="button" class="admin-secondary" data-homepage-action="reload">TRY AGAIN</button></section>`;
+    }finally{homepageLoading=false;}
+  }
+  async function hpSaveDraft(){
+    if(!homepageDraft||homepageUploadBusy||saving)return;
+    saving=true;
+    try{
+      await SP.saveHomepageDraft(homepageDraft);
+      homepageDirty=false;
+      hpStatus("DRAFT SAVED · CUSTOMER WEBSITE NOT CHANGED");
+      SP.toast("Homepage draft saved.");
+      await hpLoadVersions();
+    }catch(err){hpStatus("DRAFT SAVE FAILED");SP.toast(err.message||"Could not save homepage draft.");}
+    finally{saving=false;}
+  }
+  async function hpPublish(){
+    if(!homepageDraft||homepageUploadBusy||saving)return;
+    if(!confirm("Publish these homepage changes to the customer website now?"))return;
+    saving=true;
+    try{
+      await SP.publishHomepage(homepageDraft);
+      homepagePublished=veClone(homepageDraft);
+      homepageDirty=false;
+      hpStatus("PUBLISHED LIVE · CUSTOMER WEBSITE UPDATED");
+      SP.toast("SWEETPARK homepage published.");
+      await hpLoadVersions();
+    }catch(err){hpStatus("PUBLISH FAILED");SP.toast(err.message||"Could not publish homepage.");}
+    finally{saving=false;}
+  }
+  async function hpRestoreVersion(){
+    const id=Number($("#homepageVersionSelect")?.value);
+    if(!id){SP.toast("Choose a saved version first.");return;}
+    if(!confirm("Restore this version into the homepage draft? It will not go live until published."))return;
+    if(saving||homepageUploadBusy)return;
+    saving=true;
+    try{
+      await SP.restoreHomepageVersion(id);
+      const state=await SP.loadHomepageEditorState();
+      homepageDraft=veMerge(DEFAULT_HOMEPAGE_CONTENT,state?.draft_content||state?.draftContent||{});
+      homepageDirty=false;
+      renderHomepageManager();
+      await hpLoadVersions();
+      hpStatus("VERSION RESTORED TO DRAFT · NOT PUBLISHED");
+      SP.toast("Homepage version restored to draft.");
+    }catch(err){SP.toast(err.message||"Could not restore homepage version.");}
+    finally{saving=false;}
+  }
+  function hpAddSlide(){
+    if(!homepageDraft)return;
+    const slides=homepageDraft.heroSlides||(homepageDraft.heroSlides=[]);
+    const copy=veClone(slides[slides.length-1]||DEFAULT_HOMEPAGE_CONTENT.heroSlides[0]);
+    copy.eyebrow="A NEW SWEETPARK MOMENT";
+    copy.title="Make it";
+    copy.highlight="something memorable.";
+    slides.push(copy);
+    renderHomepageManager();
+    hpMarkDirty();
+  }
+  function hpRemoveSlide(index){
+    const slides=homepageDraft?.heroSlides||[];
+    if(slides.length<=1){SP.toast("Keep at least one hero slide.");return;}
+    if(!confirm("Remove this hero slide from the homepage draft?"))return;
+    slides.splice(index,1);
+    renderHomepageManager();
+    hpMarkDirty();
+  }
+  async function hpUploadImage(file,key,input){
+    if(!file||homepageUploadBusy||saving)return;
+    homepageUploadBusy=true;
+    hpStatus("UPLOADING PHOTO…");
+    try{
+      const compressed=await SP.compressImage(file,1800,.82);
+      const safeName=String(key).replace(/[^a-zA-Z0-9_-]/g,"-");
+      const url=await SP.uploadImage(compressed,"sweet-park-"+safeName+".jpg");
+      veSet(homepageDraft,key,url);
+      const preview=document.querySelector('[data-homepage-preview="'+key+'"]');
+      if(preview){preview.src=url;preview.hidden=false;}
+      const urlInput=document.querySelector('[data-homepage-image-url="'+key+'"]');
+      if(urlInput)urlInput.value=url;
+      hpMarkDirty();
+      hpStatus("PHOTO UPLOADED · SAVE DRAFT OR PUBLISH LIVE");
+      SP.toast("Homepage photo uploaded successfully.");
+    }catch(err){hpStatus("PHOTO UPLOAD FAILED");SP.toast(err.message||"Could not upload homepage photo.");}
+    finally{homepageUploadBusy=false;if(input)input.value="";}
+  }
+  function hpApplyImageUrl(key){
+    const input=document.querySelector('[data-homepage-image-url="'+key+'"]');
+    const url=SP.safeImage(input?.value.trim()||"");
+    if(!url){SP.toast("Enter a valid HTTPS image URL.");return;}
+    veSet(homepageDraft,key,url);
+    const preview=document.querySelector('[data-homepage-preview="'+key+'"]');
+    if(preview){preview.src=url;preview.hidden=false;}
+    hpMarkDirty();
+  }
+
+  function initLogin(){
+    $("#loginHeading").textContent="Admin sign in.";
+    $("#loginDescription").textContent="Private access for authorised SWEETPARK staff only.";
+    $("#loginForm").hidden=false;
+    $("#invitedPasswordForm").hidden=true;
+    $("#invitedPasswordForm").reset();
+    $("#invitedPasswordError").textContent="";
+    $("#authNotice").hidden=true;
+    $("#authNotice").textContent="";
+  }
+  function authNotice(message){
+    $("#authNotice").textContent=message;
+    $("#authNotice").hidden=false;
+  }
+  // Invite and recovery links use the standard Supabase implicit-flow
+  // redirect. The token stays in memory only and is removed from the URL
+  // before it is used. All authorisation is checked against the database.
+  async function initAuthCallback(){
+    const url=new URL(window.location.href);
+    const fragment=new URLSearchParams(url.hash.slice(1));
+    const authKeys=["access_token","refresh_token","provider_token","provider_refresh_token","expires_at","expires_in","token_type","type","error","error_code","error_description","code"];
+    const hasCallback=authKeys.some(k=>k!=="type"&&fragment.has(k))||["error","error_code","error_description","code","access_token","refresh_token"].some(k=>url.searchParams.has(k));
+    if(!hasCallback)return;
+    const accessToken=fragment.get("access_token");
+    const type=fragment.get("type");
+    const failed=fragment.has("error")||fragment.has("error_code")||fragment.has("error_description")||url.searchParams.has("error")||url.searchParams.has("error_code")||url.searchParams.has("error_description");
+    url.hash="";
+    for(const key of authKeys)url.searchParams.delete(key);
+    try{history.replaceState(null,"",url.pathname+url.search);}
+    catch{authNotice("Could not securely process this link. Open the admin page again or request a fresh invitation.");return;}
+    if(failed||!accessToken||!["invite","recovery"].includes(type)){
+      authNotice("This account link is expired, invalid or unsupported. Ask the SWEETPARK administrator for a fresh link.");
+      return;
+    }
+    saving=true;$("#loginForm").hidden=true;authNotice("Verifying authorised staff access…");
+    try{
+      const email=await SP.authorizeAdminToken(accessToken);
+      $("#loginHeading").textContent=type==="invite"?"Set your admin password.":"Reset your admin password.";
+      $("#loginDescription").textContent="Choose a secure password for your authorised SWEETPARK account.";
+      $("#invitedEmail").value=email;
+      $("#authNotice").hidden=true;$("#invitedPasswordForm").hidden=false;
+    }catch(err){
+      initLogin();
+      authNotice(err.message||"Could not verify this account link. Contact SWEETPARK.");
+    }finally{saving=false;}
+  }
+  async function handleInvitedPassword(e){
+    e.preventDefault();
+    if(saving)return;
+    const error=$("#invitedPasswordError"),button=$("#invitedPasswordSubmit");
+    error.textContent="";
+    const next=$("#invitedPassword").value;
+    if(next.length<12||next!==$("#invitedPasswordConfirm").value){
+      error.textContent="Enter at least 12 matching characters.";return;
+    }
+    saving=true;button.disabled=true;button.textContent="SAVING…";
+    $("#cancelInviteSetup").disabled=true;
+    try{
+      await SP.setInvitedPassword(next);
+      const email=$("#invitedEmail").value;
+      await SP.signOut().catch(()=>{});
+      initLogin();$("#adminEmail").value=email;$("#adminPassword").value="";
+      authNotice("Password saved. Sign in with your new password.");
+    }catch(err){error.textContent=err.message||"Could not set your password. Request a fresh link if it has expired.";}
+    finally{saving=false;button.disabled=false;button.textContent="SET PASSWORD →";$("#cancelInviteSetup").disabled=false;}
+  }
+  async function cancelInvite(){
+    if(saving)return;
+    saving=true;
+    try{await SP.signOut().catch(()=>{});initLogin();authNotice("Setup cancelled. Ask your administrator for a fresh link if required.");}
+    finally{saving=false;}
+  }
+  async function handleLogin(e){
+    e.preventDefault();if(saving||$("#loginForm").hidden)return;$("#loginError").textContent="";$("#authNotice").hidden=true;
+    const btn=$("#loginSubmit");saving=true;btn.disabled=true;btn.textContent="SIGNING IN…";
+    try{await SP.signIn($("#adminEmail").value.trim(),$("#adminPassword").value);await SP.refresh(true);sessionUnlocked=true;showWorkspace();$("#adminPassword").value="";}
+    catch(err){try{await SP.signOut();}catch{}$("#loginError").textContent=err.message||"Could not sign in.";}
+    finally{saving=false;btn.disabled=false;btn.textContent="SIGN IN →";}
+  }
+  function showWorkspace(){$("#loginPanel").hidden=true;$("#adminWorkspace").hidden=false;$("#logoutButton").hidden=false;store=SP.readStore();renderTab();}
+  async function logout(){if(saving)return;homepageDraft=null;homepagePublished=null;homepageVersions=[];homepageDirty=false;homepageUploadBusy=false;sessionUnlocked=false;if(refreshPromise)await refreshPromise.catch(()=>{});$("#adminWorkspace").hidden=true;$("#loginPanel").hidden=false;$("#logoutButton").hidden=true;$("#adminContent").innerHTML="";closeAdminModal();$("#loginForm").reset();try{await SP.signOut();}catch{}store=SP.readStore();initLogin();}
+  async function refreshAdmin(background=false){
+    if(!isUnlocked())return;
+    if(refreshPromise)return refreshPromise;
+    if(background&&(saving||document.hidden))return;
+    refreshPromise=(async()=>{const next=await SP.refresh(true);if(!isUnlocked())return;store=next;$("#orderTabCount").textContent=store.orders.filter(o=>o.status==="New").length;
+      if(!background||((activeTab==="orders"||activeTab==="overview"||activeTab==="products"||activeTab==="categories")&&lastRendered!==JSON.stringify(next)&&!document.activeElement?.matches("[data-order-status]")&&$("#adminModalBackdrop").hidden))renderTab();
+    })();
+    try{await refreshPromise;}finally{refreshPromise=null;}
+  }
+  async function runAction(task,success){
+    if(saving||!isUnlocked())return;
+    saving=true;
+    try{if(refreshPromise)await refreshPromise.catch(()=>{});const result=await task();if(Array.isArray(result)&&!result.length)throw new Error("No record changed. Check your admin access.");await refreshAdmin();if(success)SP.toast(success);return true;}
+    catch(err){SP.toast(err.message||"Request failed.");return false;}
+    finally{saving=false;}
+  }
+  function setTab(tab){activeTab=tab;$$("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderTab();}
+  function renderTab(){
+    store=SP.readStore();$("#orderTabCount").textContent=store.orders.filter(o=>o.status==="New").length;
+    $$("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===activeTab));
+    const root=$("#adminContent");lastRendered=JSON.stringify(store);
+    if(activeTab==="overview")root.innerHTML=overviewHTML();
+    if(activeTab==="products")root.innerHTML=productsHTML();
+    if(activeTab==="categories")root.innerHTML=categoriesHTML();
+    if(activeTab==="orders")root.innerHTML=ordersHTML();
+    if(activeTab==="editor"){root.innerHTML='<section class="admin-panel"><p>Loading homepage content…</p></section>';openHomepageManager().catch(err=>SP.toast(err.message||"Could not load homepage content."));return;}
+    if(activeTab==="settings")root.innerHTML=settingsHTML();
+  }
+  function overviewHTML(){
+    const newOrders=store.orders.filter(o=>o.status==="New").length;
+    const sales=store.orders.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+Number(o.total||0),0);
+    const latest=store.orders.slice(0,5);
+    return `<div class="stat-grid"><div class="stat-card"><span>Products in store</span><strong>${store.products.length}</strong></div><div class="stat-card"><span>Total orders</span><strong>${store.orders.length}</strong></div><div class="stat-card"><span>New orders</span><strong>${newOrders}</strong></div><div class="stat-card"><span>Recorded order value</span><strong style="font-size:21px">${SP.money(sales)}</strong></div></div>
+      <section class="admin-panel"><div class="admin-panel-head"><div><h2>Recent orders</h2><p>Your latest customer orders from Supabase.</p></div><div class="admin-row-actions"><button class="admin-secondary" data-action="refresh" type="button">REFRESH</button><button class="admin-secondary" data-goto="orders" type="button">VIEW ALL ORDERS →</button></div></div>${latest.length?latest.map(orderRow).join(""):'<div class="admin-empty"><strong>No orders yet.</strong>Customer orders will appear here after checkout.</div>'}</section>
+      <section class="admin-panel"><div class="admin-panel-head"><div><h2>Your collection</h2><p>Add and update the products customers see on the website.</p></div><button class="admin-primary" data-action="add-product" type="button">+ ADD PRODUCT</button></div><p>Current products: <strong>${store.products.length}</strong></p></section>
+      <div class="admin-notice">Data is managed by Supabase. Orders refresh automatically every 5 seconds while this page is open. R2 file uploads require the media service to be deployed.</div>`;
+  }
+  function productsHTML(){
+    return `<section class="admin-panel"><div class="admin-panel-head"><div><h2>Products</h2><p>Upload your own product photos and manage names, prices, descriptions and ingredients.</p></div><button class="admin-primary" data-action="add-product" type="button">+ ADD PRODUCT</button></div>
+    ${store.products.length?store.products.map(p=>`<div class="admin-list-row"><div class="admin-item-main">${p.image?`<img class="admin-thumb" src="${SP.esc(p.image)}" alt="">`:'<div class="admin-thumb admin-thumb-placeholder">SP</div>'}<div><strong>${SP.esc(p.name)}</strong><small>${SP.esc(p.category||"Uncategorised")} · ${SP.money(p.price)}${p.featured?" · Featured":""}</small></div></div><div class="admin-row-actions"><button class="admin-secondary" data-action="edit-product" data-id="${SP.esc(p.id)}" type="button">EDIT</button><button class="admin-secondary admin-danger" data-action="delete-product" data-id="${SP.esc(p.id)}" type="button">DELETE</button></div></div>`).join(""):'<div class="admin-empty"><strong>Your product list is empty.</strong>Add your first product to make it appear on the customer website.</div>'}</section>`;
+  }
+  function categoriesHTML(){
+    return `<section class="admin-panel"><div class="admin-panel-head"><div><h2>Categories</h2><p>Create and manage the customer-facing product categories. Upload a photo for each category.</p></div><button class="admin-primary" data-action="add-category" type="button">+ CREATE CATEGORY</button></div>
+    <div class="admin-notice">Category photos are uploaded through the existing secure SWEETPARK media service. New active categories appear on the customer website automatically.</div>
+    ${store.categories.length?store.categories.map(c=>{const count=store.products.filter(p=>String(p.category||"").trim().toLowerCase()===c.name.trim().toLowerCase()).length;return `<div class="admin-list-row"><div class="admin-item-main">${c.image?`<img class="admin-thumb" src="${SP.esc(c.image)}" alt="">`:'<div class="admin-thumb admin-thumb-placeholder">✦</div>'}<div><strong>${SP.esc(c.name)}</strong><small>${count} product${count===1?"":"s"} · ${c.active?"Visible on website":"Hidden from website"} · Order ${c.sortOrder}</small></div></div><div class="admin-row-actions"><button class="admin-secondary" data-action="edit-category" data-id="${SP.esc(c.id)}" type="button">EDIT</button><button class="admin-secondary admin-danger" data-action="delete-category" data-id="${SP.esc(c.id)}" type="button">DELETE</button></div></div>`;}).join(""):'<div class="admin-empty"><strong>No categories created yet.</strong>Create a category and upload its photo to start organising your products.</div>'}</section>`;
+  }
+  function orderRow(o){
+    return `<div class="admin-list-row"><div style="min-width:0"><div class="admin-item-main"><div><strong>${SP.esc(o.id)}</strong><small>${SP.esc(o.customer.name)} · ${SP.esc(o.customer.phone)}</small></div></div><div class="order-meta">${new Date(o.createdAt).toLocaleString()} · ${SP.esc(o.fulfilment)} · Cash on delivery<br>${o.items.map(i=>`${SP.esc(i.name)} × ${i.qty}`).join(", ")}<br>${o.fulfilment==="delivery"?SP.esc(o.customer.address):"Takeaway collection"}${o.deliveryFeePending?" · Delivery fee to be confirmed":""}<br><strong>${SP.money(o.total)}${o.deliveryFeePending?" + delivery fee":""}</strong>${o.note?`<br>Note: ${SP.esc(o.note)}`:""}</div></div><div class="admin-row-actions"><select class="status-select" data-order-status="${SP.esc(o.id)}" aria-label="Order status">${["New","Confirmed","Preparing","Ready","Completed","Cancelled"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s==="Confirmed"?"Confirming":s=== "Ready"?"Ready / dispatch":s}</option>`).join("")}</select></div></div>`;
+  }
+  function ordersHTML(){
+    const statuses=["All","New","Confirmed","Preparing","Ready","Completed","Cancelled"];const filtered=store.orders.filter(o=>orderFilter==="All"||o.status===orderFilter);
+    return `<section class="admin-panel"><div class="admin-panel-head"><div><h2>Customer orders</h2><p>Review order details and update their status.</p></div><span class="live-indicator">Auto-refresh · 5 sec</span></div><div class="order-status-tabs" aria-label="Filter orders">${statuses.map(s=>`<button type="button" class="order-status-tab ${orderFilter===s?"active":""}" data-order-filter="${s}" aria-pressed="${orderFilter===s}">${s==="All"?"All orders":s==="New"?"New orders":s==="Confirmed"?"Confirming":s==="Ready"?"Ready / dispatch":s}<b>${store.orders.filter(o=>s==="All"||o.status===s).length}</b></button>`).join("")}</div>${filtered.length?[...filtered].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(orderRow).join(""):'<div class="admin-empty"><strong>No orders in this status.</strong>New matching orders will appear automatically.</div>'}</section>`;
+  }
+  function settingsHTML(){
+    return `<div class="settings-grid"><section class="settings-card"><h3>Delivery settings</h3><form id="deliverySettingsForm"><div class="form-field"><label for="deliveryFeeInput">Delivery charge (LKR)</label><input id="deliveryFeeInput" type="number" min="0" step="1" required value="${Number(store.settings.deliveryFee||0)}"></div><label class="check-label"><input id="deliveryFeeSet" type="checkbox" ${store.settings.deliveryFeeSet?"checked":""}> I have confirmed this delivery charge</label><p class="modal-help">Until this is checked, customers will see that the delivery fee is to be confirmed by SWEETPARK.</p><button class="admin-primary" type="submit">SAVE DELIVERY SETTINGS</button></form></section>
+      <section class="settings-card"><h3>Backup your store</h3><p class="modal-help">Export a JSON backup containing products, image URLs, settings and orders. Keep it private and secure. Restoring a backup requires a checked database migration.</p><div class="settings-actions"><button class="admin-primary" data-action="export-backup" type="button">EXPORT BACKUP</button></div></section>
+      <section class="settings-card password-change"><h3>Change admin password</h3><form id="changePasswordForm"><div class="form-field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" required autocomplete="current-password"></div><div class="form-field"><label for="updatedPassword">New password (8+ characters)</label><input id="updatedPassword" type="password" minlength="8" required autocomplete="new-password"></div><div class="form-field"><label for="updatedPasswordConfirm">Confirm new password</label><input id="updatedPasswordConfirm" type="password" minlength="8" required autocomplete="new-password"></div><button class="admin-primary" type="submit">UPDATE PASSWORD</button><p class="form-error" id="passwordError"></p></form></section>
+      <section class="settings-card"><h3>Cloud connection</h3><p class="modal-help">Products, orders and settings are saved to Supabase. Product images can use HTTPS URLs or be uploaded privately to Cloudflare R2 through the deployed sweetpark-media server function. The browser never contains R2 secret keys. The browser contains no R2 secret.</p></section></div>`;
+  }
+  function showProductForm(id=null){
+    editingId=id;pendingImage="";
+    const p=id?store.products.find(x=>x.id===id):null;
+    $("#adminModalTitle").textContent=p?"Edit product":"Add a product";
+    $("#adminModalBody").innerHTML=`<form id="productEditorForm"><div class="form-grid">
+      <div class="form-field"><label for="productName">Product name *</label><input id="productName" name="name" maxlength="90" required value="${SP.esc(p?.name||"")}" placeholder="e.g. Chocolate cake"></div>
+      <div class="form-field"><label for="productPrice">Price (LKR) *</label><input id="productPrice" name="price" type="number" min="0" step="1" required value="${p?Number(p.price):""}" placeholder="2500"></div>
+      <div class="form-field"><label for="productCategory">Category *</label><select id="productCategory" name="category" required>${(()=>{const list=[...store.categories];if(p?.category&&!list.some(c=>c.name===p.category))list.unshift({name:p.category});return list.length?`<option value="">Choose a category</option>${list.map(c=>`<option value="${SP.esc(c.name)}" ${p?.category===c.name?"selected":""}>${SP.esc(c.name)}</option>`).join("")}`:'<option value="" selected disabled>Create a category first</option>';})()}</select>${store.categories.length?'':'<span class="modal-help">Create a category in the Categories tab before adding a product.</span>'}</div>
+      <div class="form-field"><label for="productImage">Product photo</label><input id="productImage" name="image" type="file" accept="image/*"><span class="modal-help">Choose a product photo. Upload requires the R2 media service.</span></div>
+      <div class="form-field full"><label for="productImageUrl">Existing public image URL (optional)</label><input id="productImageUrl" name="imageUrl" type="url" value="${SP.esc(p?.image||"")}" placeholder="https://…"><span class="modal-help">Use an existing HTTPS product image URL while R2 uploads are being configured.</span></div>
+      <div class="form-field full"><img id="productPreview" class="photo-preview" ${p?.image?`src="${SP.esc(p.image)}"`:"hidden"} alt="Product photo preview"></div>
+      <div class="form-field full"><label for="productDescription">Description</label><textarea id="productDescription" name="description" maxlength="1500" placeholder="Describe the product, size, taste, quantity and other useful details...">${SP.esc(p?.description||"")}</textarea></div>
+      <div class="form-field full"><label for="productIngredients">Ingredients</label><textarea id="productIngredients" name="ingredients" maxlength="1500" placeholder="List ingredients and relevant allergen information...">${SP.esc(p?.ingredients||"")}</textarea></div>
+      <div class="form-field full"><label class="check-label"><input type="checkbox" name="featured" ${p?.featured?"checked":""}> Mark as a SWEETPARK favourite</label></div>
+    </div><button class="gold-button full-width" type="submit">${p?"SAVE PRODUCT CHANGES":"ADD PRODUCT TO WEBSITE"} →</button></form>`;
+    $("#adminModalBackdrop").hidden=false;$("#adminModalBackdrop").classList.add("open");
+    $("#productImage").addEventListener("change",async e=>{
+      const file=e.target.files[0];if(!file)return;
+      imageProcessing=true;pendingImage="";
+      try{pendingImage=await SP.compressImage(file);$("#productPreview").src=pendingImage;$("#productPreview").hidden=false;}
+      catch(err){SP.toast(err.message);}finally{imageProcessing=false;}
+    });
+  }
+  function showCategoryForm(id=null){
+    editingCategoryId=id;pendingCategoryImage="";
+    const c=id?store.categories.find(x=>x.id===id):null;
+    $("#adminModalTitle").textContent=c?"Edit category":"Create category";
+    $("#adminModalBody").innerHTML=`<form id="categoryEditorForm"><div class="form-grid">
+      <div class="form-field full"><label for="categoryName">Category name *</label><input id="categoryName" name="name" maxlength="60" required value="${SP.esc(c?.name||"")}" placeholder="e.g. Birthday Cakes"></div>
+      <div class="form-field full"><label for="categoryImage">Category cover photo</label><input id="categoryImage" name="image" type="file" accept="image/*"><span class="modal-help">Choose a clear category photo. It will appear beside the category name on the customer website.</span></div>
+      <div class="form-field full"><label for="categoryImageUrl">Image URL (optional)</label><input id="categoryImageUrl" name="imageUrl" type="url" value="${SP.esc(c?.image||"")}" placeholder="https://…"></div>
+      <div class="form-field full"><img id="categoryPreview" class="photo-preview" ${c?.image?`src="${SP.esc(c.image)}"`:"hidden"} alt="Category photo preview"></div>
+      <div class="form-field"><label for="categorySortOrder">Display order</label><input id="categorySortOrder" name="sortOrder" type="number" min="0" max="9999" step="1" value="${Number(c?.sortOrder??store.categories.length*10)}"></div>
+      <div class="form-field"><label class="check-label"><input type="checkbox" name="active" ${c?.active!==false?"checked":""}> Show on customer website</label></div>
+    </div><button class="gold-button full-width" type="submit">${c?"SAVE CATEGORY CHANGES":"CREATE CATEGORY"} →</button></form>`;
+    $("#adminModalBackdrop").hidden=false;$("#adminModalBackdrop").classList.add("open");
+  }
+  async function saveCategory(e){
+    e.preventDefault();if(saving||!isUnlocked())return;
+    if(categoryImageProcessing){SP.toast("Please wait for the category photo to finish processing.");return;}
+    const form=e.target,data=new FormData(form),old=editingCategoryId?store.categories.find(c=>c.id===editingCategoryId):null;
+    const name=String(data.get("name")||"").trim();
+    let image=String(data.get("imageUrl")||"").trim();
+    if(!name){SP.toast("Enter a category name.");return;}
+    if(image&&!SP.safeImage(image)){SP.toast("Enter a valid HTTPS image URL.");return;}
+    const category={id:old?.id,name,image,active:form.querySelector('[name="active"]').checked,sortOrder:Math.max(0,Math.min(9999,Number(data.get("sortOrder"))||0))};
+    const button=form.querySelector('button[type="submit"]');button.disabled=true;
+    const ok=await runAction(async()=>{
+      if(pendingCategoryImage){try{category.image=await SP.uploadImage(pendingCategoryImage,"category-cover.jpg");}catch(err){throw new Error("Category photo upload failed. Check the existing sweetpark-media service. "+err.message);}}
+      return SP.saveCategory(category,!!old);
+    },old?"Category updated.":"Category created.");
+    button.disabled=false;if(ok)closeAdminModal();
+  }
+  function closeAdminModal(){$("#adminModalBackdrop").classList.remove("open");$("#adminModalBackdrop").hidden=true;}
+  async function saveProduct(e){
+    e.preventDefault();if(saving||!isUnlocked())return;
+    if(imageProcessing){SP.toast("Please wait for the photo to finish processing.");return;}
+    const form=e.target,data=new FormData(form),old=editingId?store.products.find(p=>p.id===editingId):null;
+    const product={id:old?.id,name:String(data.get("name")).trim(),price:Number(data.get("price")),category:String(data.get("category")||"").trim(),description:String(data.get("description")||"").trim(),ingredients:String(data.get("ingredients")||"").trim(),image:String(data.get("imageUrl")||"").trim(),featured:form.querySelector('[name="featured"]').checked,active:old?.active??true};
+    if(!product.name||!Number.isFinite(product.price)||product.price<0){SP.toast("Enter a valid name and price.");return;}
+    if(!product.category){SP.toast("Choose a category first.");return;}
+    if(product.image&&!SP.safeImage(product.image)){SP.toast("Enter a valid HTTPS image URL.");return;}
+    const button=form.querySelector('button[type="submit"]');button.disabled=true;
+    const ok=await runAction(async()=>{if(pendingImage){try{product.image=await SP.uploadImage(pendingImage);}catch(err){throw new Error("R2 upload failed. The media function must be configured first. "+err.message);}}return SP.saveProduct(product,!!old);},old?"Product updated.":"Product added to the customer website.");
+    button.disabled=false;if(ok){closeAdminModal();}
+  }
+  function exportBackup(){
+    store=SP.readStore();const blob=new Blob([JSON.stringify({store,cart:SP.readCart(),exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sweet-park-backup.json";a.click();URL.revokeObjectURL(url);SP.toast("Store backup exported.");
+  }
+  document.addEventListener("click",async e=>{
+    if(!isUnlocked()||saving)return;
+    const hp=e.target.closest("[data-homepage-action]");
+    if(hp){
+      const key=hp.dataset.key;
+      switch(hp.dataset.homepageAction){
+        case "reload":
+          homepageDraft=null;await openHomepageManager();break;
+        case "save-draft":await hpSaveDraft();break;
+        case "publish":await hpPublish();break;
+        case "restore-version":await hpRestoreVersion();break;
+        case "add-slide":hpAddSlide();break;
+        case "remove-slide":hpRemoveSlide(Number(hp.dataset.index));break;
+        case "apply-image-url":hpApplyImageUrl(key);break;
+      }
+      return;
+    }
+    const filter=e.target.closest("[data-order-filter]");if(filter){orderFilter=filter.dataset.orderFilter;renderTab();return;}
+    const tab=e.target.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return;}
+    const goto=e.target.closest("[data-goto]");if(goto){setTab(goto.dataset.goto);return;}
+    const action=e.target.closest("[data-action]");if(!action)return;
+    const id=action.dataset.id;
+    switch(action.dataset.action){
+      case "refresh":await runAction(async()=>{}, "Store refreshed.");break;
+      case "add-product":showProductForm();break;
+      case "edit-product":showProductForm(id);break;
+      case "add-category":showCategoryForm();break;
+      case "edit-category":showCategoryForm(id);break;
+      case "delete-category":{const c=store.categories.find(x=>x.id===id);if(!c)break;const used=store.products.some(p=>String(p.category||"").trim().toLowerCase()===c.name.trim().toLowerCase());if(used){SP.toast("This category is assigned to products. Move those products to another category before deleting it.");break;}if(confirm("Delete the category "+c.name+"?"))await runAction(()=>SP.deleteCategory(id),"Category deleted.");break;}
+      case "delete-product":
+        if(confirm("Delete this product from the customer website?"))await runAction(()=>SP.deleteProduct(id),"Product deleted.");
+        break;
+      case "export-backup":exportBackup();break;
+    }
+  });
+  document.addEventListener("input",e=>{
+    if(!isUnlocked()||saving)return;
+    const field=e.target.closest("[data-homepage-field]");
+    if(!field||!homepageDraft)return;
+    veSet(homepageDraft,field.dataset.homepageField,field.value);
+    hpMarkDirty();
+  });
+  document.addEventListener("change",async e=>{
+    if(!isUnlocked()||saving)return;
+    if(e.target.id==="categoryImage"){const file=e.target.files?.[0];if(file){categoryImageProcessing=true;pendingCategoryImage="";try{pendingCategoryImage=await SP.compressImage(file,1200,.76);$("#categoryPreview").src=pendingCategoryImage;$("#categoryPreview").hidden=false;}catch(err){SP.toast(err.message||"Could not process category photo.");}finally{categoryImageProcessing=false;}}return;}
+    if(e.target.matches("[data-homepage-image]")){
+      const file=e.target.files?.[0];
+      if(file)await hpUploadImage(file,e.target.dataset.homepageImage,e.target);
+      return;
+    }
+    if(e.target.matches("[data-order-status]")){
+      const order=store.orders.find(o=>o.id===e.target.dataset.orderStatus);
+      if(order){const previous=order.status;const ok=await runAction(()=>SP.updateOrder(order.id,e.target.value),"Order status updated.");if(!ok)e.target.value=previous;}
+    }
+  });
+  document.addEventListener("submit",async e=>{
+    if(!isUnlocked())return;
+    if(e.target.id==="productEditorForm"){await saveProduct(e);return;}
+    if(e.target.id==="categoryEditorForm"){await saveCategory(e);return;}
+    if(e.target.id==="deliverySettingsForm"){
+      e.preventDefault();
+      await runAction(()=>SP.saveSettings({deliveryFee:Math.max(0,Number($("#deliveryFeeInput").value)||0),deliveryFeeSet:$("#deliveryFeeSet").checked}),"Delivery settings saved.");
+    }
+    if(e.target.id==="changePasswordForm"){
+      e.preventDefault();if(saving)return;$("#passwordError").textContent="";
+      const next=$("#updatedPassword").value;
+      if(next.length<8||next!==$("#updatedPasswordConfirm").value){$("#passwordError").textContent="Use at least 8 matching characters.";return;}
+      saving=true;
+      try{await SP.changePassword($("#currentPassword").value,next);e.target.reset();SP.toast("Admin password updated.");}
+      catch(err){$("#passwordError").textContent=err.message;}
+      finally{saving=false;}
+    }
+  });
+
+  $("#loginForm").addEventListener("submit",handleLogin);$("#invitedPasswordForm").addEventListener("submit",handleInvitedPassword);$("#cancelInviteSetup").addEventListener("click",cancelInvite);$("#logoutButton").addEventListener("click",logout);$("#adminModalClose").addEventListener("click",closeAdminModal);
+  $("#adminModalBackdrop").addEventListener("click",e=>{if(e.target.id==="adminModalBackdrop")closeAdminModal();});
+  const backgroundRefresh=()=>{if(isUnlocked()&&!saving&&!document.hidden)refreshAdmin(true).catch(()=>{});};
+  window.addEventListener("focus",backgroundRefresh);document.addEventListener("visibilitychange",backgroundRefresh);setInterval(backgroundRefresh,5000);
+  initLogin();
+  void initAuthCallback();
+})();
+
+
+</script>
+</body>
+</html>
